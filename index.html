@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Panda Music</title>
 
 <style>
@@ -17,7 +16,7 @@ body{
     width:100%;
     height:100vh;
     overflow:hidden;
-    font-family:Arial, sans-serif;
+    font-family:Arial,sans-serif;
     color:white;
     background:#0b0b0d;
 }
@@ -29,26 +28,12 @@ body{
     overflow:hidden;
 
     background:
-        radial-gradient(
-            circle at 75% 22%,
-            rgba(255,75,55,.55),
-            transparent 34%
-        ),
-        radial-gradient(
-            circle at 20% 80%,
-            rgba(30,80,90,.45),
-            transparent 38%
-        ),
-        linear-gradient(
-            145deg,
-            #101719,
-            #3b191a 48%,
-            #110d0e
-        );
+        radial-gradient(circle at 75% 22%,rgba(255,75,55,.55),transparent 34%),
+        radial-gradient(circle at 20% 80%,rgba(30,80,90,.45),transparent 38%),
+        linear-gradient(145deg,#101719,#3b191a 48%,#110d0e);
 }
 
-/* TOP BAR */
-
+/* TOP */
 .top{
     position:absolute;
     top:20px;
@@ -91,27 +76,19 @@ body{
 .round{
     width:42px;
     height:42px;
-
     border-radius:50%;
     border:1px solid rgba(255,255,255,.18);
-
     background:rgba(255,255,255,.10);
     color:white;
-
     font-size:18px;
-
-    backdrop-filter:blur(12px);
 }
 
 /* LOGO */
-
 .logo{
     position:absolute;
     top:24%;
     left:50%;
-
     transform:translateX(-50%);
-
     text-align:center;
     z-index:2;
 }
@@ -119,166 +96,163 @@ body{
 .logo h1{
     font-size:clamp(60px,14vw,105px);
     line-height:.86;
-
     font-weight:900;
     letter-spacing:-5px;
-
-    text-shadow:
-        0 8px 30px rgba(0,0,0,.35);
+    text-shadow:0 8px 30px rgba(0,0,0,.35);
 }
 
 .logo p{
     margin-top:20px;
-
     font-size:10px;
     letter-spacing:7px;
-
     opacity:.5;
 }
 
-/* PANDA */
-
+/* BACKGROUND PANDA */
 .panda{
     position:absolute;
-
     left:50%;
     top:64%;
-
     transform:translate(-50%,-50%);
-
     font-size:115px;
-
     opacity:.20;
-
-    z-index:1;
 }
 
 /* PLAYER */
-
 .player{
     position:absolute;
-
     left:5%;
     right:5%;
-
-    /* अब नीचे चिपका नहीं रहेगा */
     bottom:80px;
 
-    min-height:105px;
+    min-height:108px;
 
     display:flex;
     align-items:center;
-
-    gap:15px;
+    gap:14px;
 
     padding:15px 18px;
 
     border-radius:27px;
 
     background:rgba(255,255,255,.075);
-
     border:1px solid rgba(255,255,255,.16);
 
     backdrop-filter:blur(25px);
     -webkit-backdrop-filter:blur(25px);
 
-    box-shadow:
-        0 18px 50px rgba(0,0,0,.45);
+    box-shadow:0 18px 50px rgba(0,0,0,.45);
 
     z-index:20;
 }
 
-/* COVER */
-
+/* PLAYER PANDA */
 .cover{
-    width:70px;
-    height:70px;
-
-    min-width:70px;
+    width:68px;
+    height:68px;
+    min-width:68px;
 
     display:flex;
     align-items:center;
     justify-content:center;
 
-    border-radius:20px;
+    border-radius:50%;
 
-    background:
-        linear-gradient(
-            145deg,
-            #252525,
-            #080808
-        );
+    background:linear-gradient(145deg,#252525,#080808);
 
     border:1px solid rgba(255,255,255,.15);
 
-    font-size:35px;
+    font-size:34px;
 
-    box-shadow:
-        0 8px 25px rgba(0,0,0,.35);
+    box-shadow:0 8px 25px rgba(0,0,0,.35);
+}
+
+/* PANDA ROTATION */
+.cover.playing{
+    animation:pandaRotate 3s linear infinite;
+}
+
+@keyframes pandaRotate{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
 }
 
 /* INFO */
-
 .info{
     flex:1;
     min-width:0;
 }
 
 .song{
-    font-size:18px;
+    font-size:17px;
     font-weight:700;
 }
 
 .artist{
     margin-top:5px;
-
     font-size:12px;
     opacity:.5;
 }
 
 /* PROGRESS */
-
 .progress{
     width:100%;
     height:4px;
-
-    margin-top:13px;
+    margin-top:12px;
 
     background:rgba(255,255,255,.15);
 
     border-radius:10px;
-
     overflow:hidden;
-
     cursor:pointer;
 }
 
 .bar{
     width:0%;
     height:100%;
-
     background:white;
-
     border-radius:10px;
 }
 
 /* TIME */
-
 .time-row{
     margin-top:6px;
-
     font-size:10px;
-
     opacity:.45;
 }
 
-/* PLAY */
+/* CONTROLS */
+.controls{
+    display:flex;
+    align-items:center;
+    gap:4px;
+}
+
+.control{
+    width:38px;
+    height:48px;
+
+    border:0;
+    background:transparent;
+
+    color:white;
+    font-size:19px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+}
 
 .play{
-    width:58px;
-    height:58px;
-
-    min-width:58px;
+    width:56px;
+    height:56px;
+    min-width:56px;
 
     padding:0;
 
@@ -292,23 +266,20 @@ body{
     background:white;
     color:#151515;
 
-    font-size:20px;
+    font-size:19px;
     line-height:1;
 
     cursor:pointer;
 
-    box-shadow:
-        0 8px 25px rgba(0,0,0,.35);
-
-    transition:.2s;
+    box-shadow:0 8px 25px rgba(0,0,0,.35);
 }
 
-.play:active{
+.play:active,
+.control:active{
     transform:scale(.92);
 }
 
 /* MOBILE */
-
 @media(max-width:600px){
 
     .top{
@@ -350,44 +321,43 @@ body{
     }
 
     .player{
-        left:10px;
-        right:10px;
+        left:9px;
+        right:9px;
+        bottom:65px;
 
-        bottom:70px;
+        min-height:96px;
 
-        min-height:95px;
+        padding:11px 12px;
+        gap:8px;
 
-        padding:12px 14px;
-
-        gap:12px;
-
-        border-radius:24px;
+        border-radius:23px;
     }
 
     .cover{
-        width:60px;
-        height:60px;
-        min-width:60px;
-
-        border-radius:17px;
-
-        font-size:30px;
+        width:57px;
+        height:57px;
+        min-width:57px;
+        font-size:28px;
     }
 
     .song{
-        font-size:16px;
+        font-size:15px;
     }
 
     .artist{
-        font-size:11px;
+        font-size:10px;
+    }
+
+    .control{
+        width:32px;
+        font-size:16px;
     }
 
     .play{
-        width:55px;
-        height:55px;
-        min-width:55px;
-
-        font-size:18px;
+        width:52px;
+        height:52px;
+        min-width:52px;
+        font-size:17px;
     }
 }
 </style>
@@ -398,7 +368,6 @@ body{
 <div class="page">
 
     <!-- TOP -->
-
     <div class="top">
 
         <div class="time" id="clock">
@@ -406,30 +375,19 @@ body{
         </div>
 
         <div class="online">
-
             <span class="dot"></span>
-
             <span>30 online</span>
-
         </div>
 
         <div class="buttons">
-
-            <button class="round">
-                ◉
-            </button>
-
-            <button class="round">
-                ♫
-            </button>
-
+            <button class="round">◉</button>
+            <button class="round">♫</button>
         </div>
 
     </div>
 
 
     <!-- LOGO -->
-
     <div class="logo">
 
         <h1>
@@ -444,37 +402,30 @@ body{
     </div>
 
 
-    <!-- PANDA -->
-
+    <!-- BACKGROUND PANDA -->
     <div class="panda">
         🐼
     </div>
 
 
     <!-- MUSIC PLAYER -->
-
     <div class="player">
 
-        <div class="cover">
+        <div class="cover" id="cover">
             🐼
         </div>
-
 
         <div class="info">
 
             <div class="song">
-                Panda
+                Music
             </div>
 
             <div class="artist">
                 Panda Music
             </div>
 
-
-            <div
-                class="progress"
-                id="progress"
-            >
+            <div class="progress" id="progress">
 
                 <div
                     class="bar"
@@ -482,7 +433,6 @@ body{
                 </div>
 
             </div>
-
 
             <div class="time-row">
 
@@ -501,91 +451,243 @@ body{
         </div>
 
 
-        <button
-            class="play"
-            id="play">
+        <!-- CONTROLS -->
+        <div class="controls">
 
-            ▶
+            <button
+                class="control"
+                id="previous">
+                ⏮
+            </button>
 
-        </button>
+            <button
+                class="play"
+                id="play">
+                ▶
+            </button>
+
+            <button
+                class="control"
+                id="next">
+                ⏭
+            </button>
+
+        </div>
 
     </div>
 
 </div>
 
 
-<!--
-IMPORTANT:
-GitHub repository में
-असली MP3 का नाम बिल्कुल:
-
-song.mp3
-
-होना चाहिए।
--->
-
+<!-- AUDIO -->
 <audio
     id="audio"
-    src="song.mp3"
     preload="metadata">
 </audio>
 
 
 <script>
 
+/* ==========================
+   3 SONGS
+========================== */
+
+const playlist = [
+    "song1.mp3",
+    "song2.mp3",
+    "song3.mp3"
+];
+
+let currentSong = 0;
+
+
+/* ELEMENTS */
+
 const audio =
-document.getElementById("audio");
+    document.getElementById("audio");
 
 const play =
-document.getElementById("play");
+    document.getElementById("play");
+
+const next =
+    document.getElementById("next");
+
+const previous =
+    document.getElementById("previous");
 
 const progress =
-document.getElementById("progress");
+    document.getElementById("progress");
 
 const bar =
-document.getElementById("bar");
+    document.getElementById("bar");
 
 const current =
-document.getElementById("current");
+    document.getElementById("current");
 
 const duration =
-document.getElementById("duration");
+    document.getElementById("duration");
+
+const cover =
+    document.getElementById("cover");
+
+
+/* LOAD SONG */
+
+function loadSong(index){
+
+    currentSong = index;
+
+    audio.src =
+        playlist[currentSong];
+
+    bar.style.width = "0%";
+
+    current.textContent = "0:00";
+
+    duration.textContent = "0:00";
+}
+
+
+/* PLAY */
+
+function playSong(){
+
+    audio.play().catch(function(){
+
+        console.log("Play button दबाएँ।");
+
+    });
+
+}
 
 
 /* PLAY / PAUSE */
 
-play.addEventListener("click", function(){
+play.addEventListener(
+    "click",
+    function(){
 
-    if(audio.paused){
+        if(audio.paused){
 
-        audio.play();
+            playSong();
 
-    }else{
+        }else{
 
-        audio.pause();
+            audio.pause();
+
+        }
 
     }
-
-});
-
-
-/* PLAY ICON */
-
-audio.addEventListener("play", function(){
-
-    play.textContent = "❚❚";
-
-});
+);
 
 
-audio.addEventListener("pause", function(){
+/* WHEN PLAYING */
 
-    play.textContent = "▶";
+audio.addEventListener(
+    "play",
+    function(){
 
-});
+        play.textContent = "❚❚";
+
+        cover.classList.add("playing");
+
+    }
+);
 
 
-/* SONG LENGTH */
+/* WHEN PAUSED */
+
+audio.addEventListener(
+    "pause",
+    function(){
+
+        play.textContent = "▶";
+
+        cover.classList.remove("playing");
+
+    }
+);
+
+
+/* NEXT */
+
+next.addEventListener(
+    "click",
+    function(){
+
+        currentSong++;
+
+        if(
+            currentSong >=
+            playlist.length
+        ){
+
+            currentSong = 0;
+
+        }
+
+        loadSong(currentSong);
+
+        playSong();
+
+    }
+);
+
+
+/* PREVIOUS */
+
+previous.addEventListener(
+    "click",
+    function(){
+
+        currentSong--;
+
+        if(currentSong < 0){
+
+            currentSong =
+                playlist.length - 1;
+
+        }
+
+        loadSong(currentSong);
+
+        playSong();
+
+    }
+);
+
+
+/* AUTO NEXT + LOOP */
+
+audio.addEventListener(
+    "ended",
+    function(){
+
+        currentSong++;
+
+        /*
+          song3 के बाद
+          वापस song1
+        */
+
+        if(
+            currentSong >=
+            playlist.length
+        ){
+
+            currentSong = 0;
+
+        }
+
+        loadSong(currentSong);
+
+        playSong();
+
+    }
+);
+
+
+/* SONG DURATION */
 
 audio.addEventListener(
     "loadedmetadata",
@@ -609,14 +711,18 @@ audio.addEventListener(
         }
 
         const percent =
-            (audio.currentTime /
-            audio.duration) * 100;
+            (
+                audio.currentTime /
+                audio.duration
+            ) * 100;
 
         bar.style.width =
             percent + "%";
 
         current.textContent =
-            formatTime(audio.currentTime);
+            formatTime(
+                audio.currentTime
+            );
 
     }
 );
@@ -636,11 +742,14 @@ progress.addEventListener(
             progress.getBoundingClientRect();
 
         const position =
-            (event.clientX -
-            rect.left) / rect.width;
+            (
+                event.clientX -
+                rect.left
+            ) / rect.width;
 
         audio.currentTime =
-            position * audio.duration;
+            position *
+            audio.duration;
 
     }
 );
@@ -660,9 +769,12 @@ function formatTime(seconds){
     const secondsLeft =
         Math.floor(seconds % 60);
 
-    return minutes +
+    return (
+        minutes +
         ":" +
-        String(secondsLeft).padStart(2,"0");
+        String(secondsLeft)
+            .padStart(2,"0")
+    );
 }
 
 
@@ -670,10 +782,12 @@ function formatTime(seconds){
 
 function updateClock(){
 
-    const now = new Date();
+    const now =
+        new Date();
 
-    document.getElementById("clock")
-        .textContent =
+    document.getElementById(
+        "clock"
+    ).textContent =
         now.toLocaleTimeString(
             "en-IN",
             {
@@ -681,7 +795,6 @@ function updateClock(){
                 minute:"2-digit"
             }
         ).toLowerCase();
-
 }
 
 updateClock();
@@ -691,7 +804,12 @@ setInterval(
     30000
 );
 
+
+/* FIRST SONG */
+
+loadSong(0);
+
 </script>
 
 </body>
-</html>
+            </html>
