@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Panda Music</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    color:white;
+    background:#120909;
+}
+
+.page{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle at 75% 30%,
+            rgba(255,90,60,.8),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #244a52,
+            #c94336 35%,
+            #8e1818 65%,
+            #351313
+        );
+}
+
+/* ऊपर */
+
+.top{
+    position:absolute;
+    top:18px;
+    left:20px;
+    right:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    z-index:5;
+}
+
+.time{
+    font-size:19px;
+    font-weight:bold;
+}
+
+.online{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:16px;
+}
+
+.online-dot{
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    background:#20ed7c;
+    box-shadow:0 0 14px #20ed7c;
+}
+
+.top-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.round{
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+    border:none;
+
+    background:white;
+    color:#222;
+
+    font-size:19px;
+}
+
+/* Panda Music */
+
+.logo{
+    position:absolute;
+
+    top:20%;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    text-align:center;
+
+    z-index:3;
+}
+
+.logo h1{
+    font-size:clamp(55px,13vw,110px);
+
+    line-height:.85;
+
+    font-weight:900;
+
+    letter-spacing:-5px;
+
+    text-shadow:
+        3px 4px 0 rgba(0,0,0,.2);
+}
+
+.logo p{
+    margin-top:20px;
+
+    font-size:14px;
+
+    letter-spacing:6px;
+
+    opacity:.8;
+}
+
+/* Panda decoration */
+
+.panda{
+    position:absolute;
+
+    left:50%;
+    bottom:170px;
+
+    transform:translateX(-50%);
+
+    width:160px;
+    height:140px;
+
+    border-radius:50%;
+
+    background:#111;
+
+    opacity:.8;
+}
+
+.panda::before{
+    content:"";
+
+    position:absolute;
+
+    width:110px;
+    height:90px;
+
+    left:25px;
+    top:30px;
+
+    border-radius:50%;
+
+    background:#eee;
+}
+
+.panda::after{
+    content:"🐼";
+
+    position:absolute;
+
+    left:50%;
+    top:32px;
+
+    transform:translateX(-50%);
+
+    font-size:75px;
+}
+
+/* Music Player */
+
+.player{
+    position:absolute;
+
+    left:5%;
+    right:5%;
+    bottom:20px;
+
+    display:flex;
+    align-items:center;
+
+    gap:16px;
+
+    padding:18px 22px;
+
+    border-radius:30px;
+
+    background:rgba(80,35,35,.85);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.4);
+
+    z-index:10;
+}
+
+/* Cover */
+
+.cover{
+    width:78px;
+    height:78px;
+
+    border-radius:50%;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #111,
+            #555
+        );
+
+    font-size:38px;
+
+    border:2px solid rgba(255,255,255,.3);
+}
+
+/* Song information */
+
+.info{
+    flex:1;
+    min-width:0;
+}
+
+.song-name{
+    font-size:20px;
+    font-weight:bold;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+}
+
+.artist{
+    margin-top:5px;
+
+    font-size:14px;
+
+    opacity:.7;
+}
+
+/* Progress */
+
+.progress{
+    width:100%;
+    height:5px;
+
+    margin-top:12px;
+
+    background:rgba(255,255,255,.25);
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    overflow:hidden;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+
+    background:white;
+}
+
+/* Time */
+
+.song-time{
+    margin-top:6px;
+
+    font-size:11px;
+
+    opacity:.7;
+}
+
+/* Controls */
+
+.controls{
+    display:flex;
+    align-items:center;
+
+    gap:10px;
+}
+
+.control{
+    width:40px;
+    height:40px;
+
+    border:none;
+
+    background:transparent;
+
+    color:white;
+
+    font-size:21px;
+
+    cursor:pointer;
+}
+
+.play{
+    width:64px;
+    height:64px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:#222;
+
+    font-size:25px;
+
+    cursor:pointer;
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+    .top{
+        left:12px;
+        right:12px;
+    }
+
+    .time{
+        font-size:15px;
+    }
+
+    .online{
+        font-size:14px;
+    }
+
+    .round{
+        width:36px;
+        height:36px;
+    }
+
+    .logo{
+        top:25%;
+    }
+
+    .logo h1{
+        letter-spacing:-3px;
+    }
+
+    .logo p{
+        font-size:10px;
+        letter-spacing:4px;
+    }
+
+    .player{
+        left:12px;
+        right:12px;
+        bottom:12px;
+
+        padding:14px;
+
+        border-radius:25px;
+
+        gap:12px;
+    }
+
+    .cover{
+        width:65px;
+        height:65px;
+    }
+
+    .song-name{
+        font-size:16px;
+    }
+
+    .artist{
+        font-size:12px;
+    }
+
+    .control{
+        display:none;
+    }
+
+    .play{
+        width:58px;
+        height:58px;
+    }
+
+    .panda{
+        bottom:150px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="page">
+
+    <!-- TOP BAR -->
+
+    <div class="top">
+
+        <div class="time" id="clock">
+            6:00 pm
+        </div>
+
+        <div class="online">
+
+            <span class="online-dot"></span>
+
+            <span>30 online</span>
+
+        </div>
+
+        <div class="top-buttons">
+
+            <button class="round">
+                ◉
+            </button>
+
+            <button class="round">
+                ♫
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <h1>
+            PANDA<br>
+            MUSIC
+        </h1>
+
+        <p>
+            YOUR MUSIC SPACE
+        </p>
+
+    </div>
+
+
+    <!-- PANDA -->
+
+    <div class="panda"></div>
+
+
+    <!-- PLAYER -->
+
+    <div class="player">
+
+        <div class="cover">
+            🐼
+        </div>
+
+
+        <div class="info">
+
+            <div
+                class="song-name"
+                id="songName"
+            >
+                मेरा गाना
+            </div>
+
+            <div
+                class="artist"
+                id="artist"
+            >
+                Panda Music
+            </div>
+
+
+            <div
+                class="progress"
+                id="progress"
+            >
+
+                <div
+                    class="progress-bar"
+                    id="progressBar"
+                ></div>
+
+            </div>
+
+
+            <div class="song-time">
+
+                <span id="current">
+                    0:00
+                </span>
+
+                /
+
+                <span id="duration">
+                    0:00
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTROLS -->
+
+        <div class="controls">
+
+            <button
+                class="control"
+                onclick="restartSong()"
+            >
+                ↶
+            </button>
+
+
+            <button
+                class="play"
+                id="playButton"
+                onclick="togglePlay()"
+            >
+                ▶
+            </button>
+
+
+            <button
+                class="control"
+                onclick="restartSong()"
+            >
+                ↷
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!--
+    अपनी MP3 इसी नाम से रखो:
+
+    song.mp3
+
+    और index.html के साथ
+    GitHub repository के root में डालो.
+-->
+
+<audio
+    id="audio"
+    src="song.mp3"
+    preload="metadata"
+></audio>
+
+
+<script>
+
+const audio =
+document.getElementById("audio");
+
+const playButton =
+document.getElementById("playButton");
+
+const progress =
+document.getElementById("progress");
+
+const progressBar =
+document.getElementById("progressBar");
+
+const current =
+document.getElementById("current");
+
+const duration =
+document.getElementById("duration");
+
+
+/* PLAY / PAUSE */
+
+function togglePlay(){
+
+    if(audio.paused){
+
+        audio.play();
+
+    }else{
+
+        audio.pause();
+
+    }
+
+}
+
+
+/* PLAY ICON */
+
+audio.addEventListener(
+    "play",
+    function(){
+
+        playButton.textContent = "❚❚";
+
+    }
+);
+
+
+audio.addEventListener(
+    "pause",
+    function(){
+
+        playButton.textContent = "▶";
+
+    }
+);
+
+
+/* PROGRESS */
+
+audio.addEventListener(
+    "timeupdate",
+    function(){
+
+        if(audio.duration){
+
+            const percent =
+                (audio.currentTime /
+                audio.duration) * 100;
+
+            progressBar.style.width =
+                percent + "%";
+
+        }
+
+        current.textContent =
+            formatTime(
+                audio.currentTime
+            );
+
+    }
+);
+
+
+/* DURATION */
+
+audio.addEventListener(
+    "loadedmetadata",
+    function(){
+
+        duration.textContent =
+            formatTime(
+                audio.duration
+            );
+
+    }
+);
+
+
+/* PROGRESS BAR CLICK */
+
+progress.addEventListener(
+    "click",
+    function(event){
+
+        if(!audio.duration){
+            return;
+        }
+
+        const rect =
+            progress.getBoundingClientRect();
+
+        const position =
+            (event.clientX - rect.left)
+            / rect.width;
+
+        audio.currentTime =
+            position * audio.duration;
+
+    }
+);
+
+
+/* RESTART */
+
+function restartSong(){
+
+    audio.currentTime = 0;
+
+    audio.play();
+
+}
+
+
+/* TIME FORMAT */
+
+function formatTime(seconds){
+
+    if(!isFinite(seconds)){
+        return "0:00";
+    }
+
+    const minutes =
+        Math.floor(seconds / 60);
+
+    const secondsLeft =
+        Math.floor(seconds % 60);
+
+    return minutes +
+        ":" +
+        String(secondsLeft)
+        .padStart(2,"0");
+
+}
+
+
+/* CLOCK */
+
+function updateClock(){
+
+    const now =
+        new Date();
+
+    document.getElementById(
+        "clock"
+    ).textContent =
+        now.toLocaleTimeString(
+            "en-IN",
+            {
+                hour:"numeric",
+                minute:"2-digit"
+            }
+        ).toLowerCase();
+
+}
+
+updateClock();
+
+setInterval(
+    updateClock,
+    30000
+);
+
+</script>
+
+</body>
+</html>
