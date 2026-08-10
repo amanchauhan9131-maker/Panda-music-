@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Panda Music</title>
 
 <style>
@@ -19,31 +18,21 @@ body{
     overflow:hidden;
     font-family:Arial,sans-serif;
     color:white;
-    background:#160909;
+    background:#250909;
 }
 
 .page{
-    position:relative;
     width:100%;
     height:100vh;
+    position:relative;
     overflow:hidden;
 
     background:
-        radial-gradient(
-            circle at 75% 25%,
-            rgba(255,80,50,.8),
-            transparent 35%
-        ),
-        linear-gradient(
-            135deg,
-            #244b53,
-            #c94336 35%,
-            #8d1919 65%,
-            #351313
-        );
+    radial-gradient(circle at 70% 20%,#ff5945,transparent 35%),
+    linear-gradient(145deg,#314c50,#c94032 45%,#771313);
 }
 
-/* TOP */
+/* TOP BAR */
 
 .top{
     position:absolute;
@@ -52,14 +41,14 @@ body{
     right:20px;
 
     display:flex;
-    align-items:center;
     justify-content:space-between;
+    align-items:center;
 
     z-index:5;
 }
 
 .time{
-    font-size:19px;
+    font-size:20px;
     font-weight:bold;
 }
 
@@ -67,67 +56,53 @@ body{
     display:flex;
     align-items:center;
     gap:8px;
-    font-size:16px;
+    font-size:17px;
 }
 
-.online-dot{
-    width:12px;
-    height:12px;
+.dot{
+    width:13px;
+    height:13px;
     border-radius:50%;
-
     background:#20ed7c;
-    box-shadow:0 0 14px #20ed7c;
+    box-shadow:0 0 15px #20ed7c;
 }
 
-.top-buttons{
+.buttons{
     display:flex;
     gap:10px;
 }
 
 .round{
-    width:42px;
-    height:42px;
-
-    border:none;
+    width:45px;
+    height:45px;
+    border:0;
     border-radius:50%;
-
     background:white;
-    color:#222;
-
-    font-size:19px;
+    font-size:21px;
 }
 
 /* LOGO */
 
 .logo{
     position:absolute;
-
-    top:20%;
+    top:25%;
     left:50%;
-
     transform:translateX(-50%);
-
     text-align:center;
-    z-index:3;
 }
 
 .logo h1{
-    font-size:clamp(55px,13vw,110px);
+    font-size:clamp(60px,14vw,110px);
     line-height:.85;
-
-    font-weight:900;
     letter-spacing:-5px;
-
-    text-shadow:
-        3px 4px 0 rgba(0,0,0,.2);
+    font-weight:900;
+    text-shadow:3px 4px 0 rgba(0,0,0,.2);
 }
 
 .logo p{
-    margin-top:20px;
-
-    font-size:14px;
+    margin-top:22px;
+    font-size:12px;
     letter-spacing:6px;
-
     opacity:.8;
 }
 
@@ -135,173 +110,102 @@ body{
 
 .panda{
     position:absolute;
-
     left:50%;
-    bottom:175px;
-
+    bottom:155px;
     transform:translateX(-50%);
-
-    width:160px;
-    height:140px;
-
-    border-radius:50%;
-
-    opacity:.8;
-}
-
-.panda::after{
-    content:"🐼";
-
-    position:absolute;
-
-    left:50%;
-    top:25px;
-
-    transform:translateX(-50%);
-
-    font-size:100px;
+    font-size:150px;
 }
 
 /* PLAYER */
 
 .player{
     position:absolute;
+    left:4%;
+    right:4%;
+    bottom:15px;
 
-    left:5%;
-    right:5%;
-    bottom:20px;
+    padding:16px 20px;
 
     display:flex;
     align-items:center;
-
-    gap:16px;
-
-    padding:18px 22px;
+    gap:15px;
 
     border-radius:30px;
 
-    background:rgba(80,35,35,.86);
-
+    background:rgba(70,25,25,.88);
     backdrop-filter:blur(18px);
 
-    box-shadow:
-        0 15px 45px rgba(0,0,0,.4);
+    box-shadow:0 15px 40px rgba(0,0,0,.45);
 
     z-index:10;
 }
 
-/* COVER */
-
 .cover{
-    width:78px;
-    height:78px;
+    width:75px;
+    height:75px;
+    min-width:75px;
 
     border-radius:50%;
 
-    flex-shrink:0;
-
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
 
     background:#222;
-
-    font-size:38px;
-
-    border:2px solid rgba(255,255,255,.3);
+    font-size:42px;
 }
-
-/* INFO */
 
 .info{
     flex:1;
     min-width:0;
 }
 
-.song-name{
-    font-size:20px;
+.song{
+    font-size:19px;
     font-weight:bold;
-
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
 }
 
 .artist{
     margin-top:5px;
-
     font-size:14px;
     opacity:.7;
 }
 
-/* PROGRESS */
-
 .progress{
     width:100%;
     height:5px;
-
     margin-top:12px;
 
-    border-radius:10px;
-
     background:rgba(255,255,255,.25);
-
-    cursor:pointer;
-
+    border-radius:10px;
     overflow:hidden;
+    cursor:pointer;
 }
 
-.progress-bar{
+.bar{
     width:0%;
     height:100%;
-
     background:white;
 }
 
-/* TIME */
-
-.song-time{
+.time-row{
     margin-top:6px;
-
     font-size:11px;
     opacity:.7;
 }
 
-/* CONTROLS */
-
-.controls{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.control{
-    width:40px;
-    height:40px;
-
-    border:none;
-
-    background:transparent;
-
-    color:white;
-
-    font-size:21px;
-
-    cursor:pointer;
-}
-
 .play{
-    width:64px;
-    height:64px;
+    width:65px;
+    height:65px;
+    min-width:65px;
 
-    border:none;
+    border:0;
     border-radius:50%;
 
     background:white;
     color:#222;
 
     font-size:25px;
-
     cursor:pointer;
 }
 
@@ -315,7 +219,7 @@ body{
     }
 
     .time{
-        font-size:15px;
+        font-size:16px;
     }
 
     .online{
@@ -323,41 +227,44 @@ body{
     }
 
     .round{
-        width:36px;
-        height:36px;
+        width:40px;
+        height:40px;
     }
 
     .logo{
-        top:25%;
+        top:27%;
     }
 
     .logo h1{
-        letter-spacing:-3px;
+        font-size:65px;
     }
 
     .logo p{
-        font-size:10px;
+        font-size:9px;
         letter-spacing:4px;
     }
 
+    .panda{
+        bottom:155px;
+        font-size:120px;
+    }
+
     .player{
-        left:12px;
-        right:12px;
-        bottom:12px;
-
-        padding:14px;
-
+        left:10px;
+        right:10px;
+        bottom:10px;
+        padding:13px;
         border-radius:25px;
-
-        gap:12px;
     }
 
     .cover{
-        width:65px;
-        height:65px;
+        width:62px;
+        height:62px;
+        min-width:62px;
+        font-size:35px;
     }
 
-    .song-name{
+    .song{
         font-size:16px;
     }
 
@@ -365,22 +272,14 @@ body{
         font-size:12px;
     }
 
-    .control{
-        display:none;
-    }
-
     .play{
         width:58px;
         height:58px;
-    }
-
-    .panda{
-        bottom:150px;
+        min-width:58px;
     }
 }
 </style>
 </head>
-
 
 <body>
 
@@ -395,23 +294,13 @@ body{
         </div>
 
         <div class="online">
-
-            <span class="online-dot"></span>
-
+            <span class="dot"></span>
             <span>30 online</span>
-
         </div>
 
-        <div class="top-buttons">
-
-            <button class="round">
-                ◉
-            </button>
-
-            <button class="round">
-                ♫
-            </button>
-
+        <div class="buttons">
+            <button class="round">◉</button>
+            <button class="round">♫</button>
         </div>
 
     </div>
@@ -435,7 +324,9 @@ body{
 
     <!-- PANDA -->
 
-    <div class="panda"></div>
+    <div class="panda">
+        🐼
+    </div>
 
 
     <!-- MUSIC PLAYER -->
@@ -446,38 +337,26 @@ body{
             🐼
         </div>
 
-
         <div class="info">
 
-            <div
-                class="song-name"
-                id="songName"
-            >
-                Song 1
+            <div class="song">
+                My Song
             </div>
 
-            <div
-                class="artist"
-                id="artist"
-            >
+            <div class="artist">
                 Panda Music
             </div>
 
-
-            <div
-                class="progress"
-                id="progress"
-            >
+            <div class="progress" id="progress">
 
                 <div
-                    class="progress-bar"
-                    id="progressBar"
-                ></div>
+                    class="bar"
+                    id="bar">
+                </div>
 
             </div>
 
-
-            <div class="song-time">
+            <div class="time-row">
 
                 <span id="current">
                     0:00
@@ -494,394 +373,168 @@ body{
         </div>
 
 
-        <div class="controls">
-
-            <button
-                class="control"
-                id="previous"
-            >
-                ⏮
-            </button>
-
-
-            <button
-                class="play"
-                id="playButton"
-            >
-                ▶
-            </button>
-
-
-            <button
-                class="control"
-                id="next"
-            >
-                ⏭
-            </button>
-
-        </div>
+        <button
+            class="play"
+            id="play">
+            ▶
+        </button>
 
     </div>
 
 </div>
 
 
-<!-- AUDIO -->
+<!--
+IMPORTANT:
+GitHub repository में इसी नाम की
+असली MP3 file होनी चाहिए:
+
+song.mp3
+-->
 
 <audio
     id="audio"
-    preload="metadata"
-></audio>
+    src="song.mp3"
+    preload="metadata">
+</audio>
 
 
 <script>
 
-/* =========================
-   PLAYLIST
-========================= */
-
-const playlist = [
-
-    "song1.mp3",
-    "song2.mp3",
-    "song3.mp3"
-
-];
-
-let currentSong = 0;
-
-
-/* =========================
-   ELEMENTS
-========================= */
-
 const audio =
-    document.getElementById("audio");
+document.getElementById("audio");
 
-const playButton =
-    document.getElementById("playButton");
-
-const previousButton =
-    document.getElementById("previous");
-
-const nextButton =
-    document.getElementById("next");
+const play =
+document.getElementById("play");
 
 const progress =
-    document.getElementById("progress");
+document.getElementById("progress");
 
-const progressBar =
-    document.getElementById("progressBar");
+const bar =
+document.getElementById("bar");
 
-const currentTime =
-    document.getElementById("current");
+const current =
+document.getElementById("current");
 
 const duration =
-    document.getElementById("duration");
-
-const songName =
-    document.getElementById("songName");
+document.getElementById("duration");
 
 
-/* =========================
-   LOAD SONG
-========================= */
+/* PLAY / PAUSE */
 
-function loadSong(index){
+play.addEventListener("click", function(){
 
-    currentSong = index;
+    if(audio.paused){
 
-    audio.src =
-        playlist[currentSong];
+        audio.play();
 
-    songName.textContent =
-        "Song " + (currentSong + 1);
+    }else{
 
-    progressBar.style.width =
-        "0%";
+        audio.pause();
 
-    currentTime.textContent =
-        "0:00";
+    }
+
+});
+
+
+/* BUTTON ICON */
+
+audio.addEventListener("play", function(){
+
+    play.textContent = "❚❚";
+
+});
+
+audio.addEventListener("pause", function(){
+
+    play.textContent = "▶";
+
+});
+
+
+/* DURATION */
+
+audio.addEventListener("loadedmetadata", function(){
 
     duration.textContent =
-        "0:00";
-}
+        formatTime(audio.duration);
 
+});
 
-/* =========================
-   PLAY
-========================= */
 
-function playSong(){
+/* PROGRESS */
 
-    audio.play();
+audio.addEventListener("timeupdate", function(){
 
-}
+    if(!audio.duration) return;
 
+    const percent =
+        (audio.currentTime / audio.duration) * 100;
 
-/* =========================
-   PAUSE / PLAY
-========================= */
+    bar.style.width =
+        percent + "%";
 
-playButton.addEventListener(
-    "click",
-    function(){
+    current.textContent =
+        formatTime(audio.currentTime);
 
-        if(audio.paused){
+});
 
-            audio.play();
 
-        }else{
+/* SEEK */
 
-            audio.pause();
+progress.addEventListener("click", function(e){
 
-        }
+    if(!audio.duration) return;
 
-    }
-);
+    const rect =
+        progress.getBoundingClientRect();
 
+    const position =
+        (e.clientX - rect.left) / rect.width;
 
-/* =========================
-   ICON CHANGE
-========================= */
+    audio.currentTime =
+        position * audio.duration;
 
-audio.addEventListener(
-    "play",
-    function(){
+});
 
-        playButton.textContent =
-            "❚❚";
 
-    }
-);
-
-
-audio.addEventListener(
-    "pause",
-    function(){
-
-        playButton.textContent =
-            "▶";
-
-    }
-);
-
-
-/* =========================
-   NEXT SONG
-========================= */
-
-function nextSong(){
-
-    currentSong++;
-
-    if(
-        currentSong >=
-        playlist.length
-    ){
-
-        currentSong = 0;
-
-    }
-
-    loadSong(currentSong);
-
-    playSong();
-
-}
-
-
-nextButton.addEventListener(
-    "click",
-    nextSong
-);
-
-
-/* =========================
-   PREVIOUS SONG
-========================= */
-
-function previousSong(){
-
-    currentSong--;
-
-    if(currentSong < 0){
-
-        currentSong =
-            playlist.length - 1;
-
-    }
-
-    loadSong(currentSong);
-
-    playSong();
-
-}
-
-
-previousButton.addEventListener(
-    "click",
-    previousSong
-);
-
-
-/* =========================
-   AUTO NEXT
-========================= */
-
-audio.addEventListener(
-    "ended",
-    function(){
-
-        nextSong();
-
-    }
-);
-
-
-/* =========================
-   PROGRESS
-========================= */
-
-audio.addEventListener(
-    "timeupdate",
-    function(){
-
-        if(!audio.duration){
-            return;
-        }
-
-        const percent =
-            (
-                audio.currentTime /
-                audio.duration
-            ) * 100;
-
-        progressBar.style.width =
-            percent + "%";
-
-        currentTime.textContent =
-            formatTime(
-                audio.currentTime
-            );
-
-    }
-);
-
-
-/* =========================
-   DURATION
-========================= */
-
-audio.addEventListener(
-    "loadedmetadata",
-    function(){
-
-        duration.textContent =
-            formatTime(
-                audio.duration
-            );
-
-    }
-);
-
-
-/* =========================
-   PROGRESS CLICK
-========================= */
-
-progress.addEventListener(
-    "click",
-    function(event){
-
-        if(!audio.duration){
-            return;
-        }
-
-        const rect =
-            progress.getBoundingClientRect();
-
-        const position =
-            (
-                event.clientX -
-                rect.left
-            ) / rect.width;
-
-        audio.currentTime =
-            position *
-            audio.duration;
-
-    }
-);
-
-
-/* =========================
-   TIME FORMAT
-========================= */
+/* TIME FORMAT */
 
 function formatTime(seconds){
 
     if(!isFinite(seconds)){
-
         return "0:00";
-
     }
 
     const minutes =
-        Math.floor(
-            seconds / 60
-        );
+        Math.floor(seconds / 60);
 
-    const secs =
-        Math.floor(
-            seconds % 60
-        );
+    const secondsLeft =
+        Math.floor(seconds % 60);
 
-    return (
-        minutes +
-        ":" +
-        String(secs)
-            .padStart(2,"0")
-    );
-
+    return minutes + ":" +
+        String(secondsLeft).padStart(2,"0");
 }
 
 
-/* =========================
-   CLOCK
-========================= */
+/* CLOCK */
 
 function updateClock(){
 
-    const now =
-        new Date();
+    const now = new Date();
 
-    document.getElementById(
-        "clock"
-    ).textContent =
-        now.toLocaleTimeString(
-            "en-IN",
-            {
-                hour:"numeric",
-                minute:"2-digit"
-            }
-        ).toLowerCase();
+    document.getElementById("clock")
+    .textContent =
+        now.toLocaleTimeString("en-IN",{
+            hour:"numeric",
+            minute:"2-digit"
+        }).toLowerCase();
 
 }
 
 updateClock();
 
-setInterval(
-    updateClock,
-    30000
-);
-
-
-/* =========================
-   START FIRST SONG
-========================= */
-
-loadSong(0);
+setInterval(updateClock,30000);
 
 </script>
 
