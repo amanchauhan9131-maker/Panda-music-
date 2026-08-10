@@ -17,9 +17,9 @@ body{
     width:100%;
     height:100vh;
     overflow:hidden;
-    font-family:Arial, sans-serif;
+    font-family:Arial,sans-serif;
     color:white;
-    background:#120909;
+    background:#160909;
 }
 
 .page{
@@ -30,20 +30,20 @@ body{
 
     background:
         radial-gradient(
-            circle at 75% 30%,
-            rgba(255,90,60,.8),
+            circle at 75% 25%,
+            rgba(255,80,50,.8),
             transparent 35%
         ),
         linear-gradient(
             135deg,
-            #244a52,
+            #244b53,
             #c94336 35%,
-            #8e1818 65%,
+            #8d1919 65%,
             #351313
         );
 }
 
-/* ऊपर */
+/* TOP */
 
 .top{
     position:absolute;
@@ -67,14 +67,12 @@ body{
     display:flex;
     align-items:center;
     gap:8px;
-
     font-size:16px;
 }
 
 .online-dot{
     width:12px;
     height:12px;
-
     border-radius:50%;
 
     background:#20ed7c;
@@ -90,8 +88,8 @@ body{
     width:42px;
     height:42px;
 
-    border-radius:50%;
     border:none;
+    border-radius:50%;
 
     background:white;
     color:#222;
@@ -99,7 +97,7 @@ body{
     font-size:19px;
 }
 
-/* Panda Music */
+/* LOGO */
 
 .logo{
     position:absolute;
@@ -110,17 +108,14 @@ body{
     transform:translateX(-50%);
 
     text-align:center;
-
     z-index:3;
 }
 
 .logo h1{
     font-size:clamp(55px,13vw,110px);
-
     line-height:.85;
 
     font-weight:900;
-
     letter-spacing:-5px;
 
     text-shadow:
@@ -131,19 +126,18 @@ body{
     margin-top:20px;
 
     font-size:14px;
-
     letter-spacing:6px;
 
     opacity:.8;
 }
 
-/* Panda decoration */
+/* PANDA */
 
 .panda{
     position:absolute;
 
     left:50%;
-    bottom:170px;
+    bottom:175px;
 
     transform:translateX(-50%);
 
@@ -152,25 +146,7 @@ body{
 
     border-radius:50%;
 
-    background:#111;
-
     opacity:.8;
-}
-
-.panda::before{
-    content:"";
-
-    position:absolute;
-
-    width:110px;
-    height:90px;
-
-    left:25px;
-    top:30px;
-
-    border-radius:50%;
-
-    background:#eee;
 }
 
 .panda::after{
@@ -179,14 +155,14 @@ body{
     position:absolute;
 
     left:50%;
-    top:32px;
+    top:25px;
 
     transform:translateX(-50%);
 
-    font-size:75px;
+    font-size:100px;
 }
 
-/* Music Player */
+/* PLAYER */
 
 .player{
     position:absolute;
@@ -204,7 +180,7 @@ body{
 
     border-radius:30px;
 
-    background:rgba(80,35,35,.85);
+    background:rgba(80,35,35,.86);
 
     backdrop-filter:blur(18px);
 
@@ -214,7 +190,7 @@ body{
     z-index:10;
 }
 
-/* Cover */
+/* COVER */
 
 .cover{
     width:78px;
@@ -228,19 +204,14 @@ body{
     align-items:center;
     justify-content:center;
 
-    background:
-        linear-gradient(
-            135deg,
-            #111,
-            #555
-        );
+    background:#222;
 
     font-size:38px;
 
     border:2px solid rgba(255,255,255,.3);
 }
 
-/* Song information */
+/* INFO */
 
 .info{
     flex:1;
@@ -252,9 +223,7 @@ body{
     font-weight:bold;
 
     white-space:nowrap;
-
     overflow:hidden;
-
     text-overflow:ellipsis;
 }
 
@@ -262,11 +231,10 @@ body{
     margin-top:5px;
 
     font-size:14px;
-
     opacity:.7;
 }
 
-/* Progress */
+/* PROGRESS */
 
 .progress{
     width:100%;
@@ -274,9 +242,9 @@ body{
 
     margin-top:12px;
 
-    background:rgba(255,255,255,.25);
-
     border-radius:10px;
+
+    background:rgba(255,255,255,.25);
 
     cursor:pointer;
 
@@ -290,22 +258,20 @@ body{
     background:white;
 }
 
-/* Time */
+/* TIME */
 
 .song-time{
     margin-top:6px;
 
     font-size:11px;
-
     opacity:.7;
 }
 
-/* Controls */
+/* CONTROLS */
 
 .controls{
     display:flex;
     align-items:center;
-
     gap:10px;
 }
 
@@ -329,11 +295,9 @@ body{
     height:64px;
 
     border:none;
-
     border-radius:50%;
 
     background:white;
-
     color:#222;
 
     font-size:25px;
@@ -341,7 +305,7 @@ body{
     cursor:pointer;
 }
 
-/* Mobile */
+/* MOBILE */
 
 @media(max-width:600px){
 
@@ -422,7 +386,7 @@ body{
 
 <div class="page">
 
-    <!-- TOP BAR -->
+    <!-- TOP -->
 
     <div class="top">
 
@@ -474,7 +438,7 @@ body{
     <div class="panda"></div>
 
 
-    <!-- PLAYER -->
+    <!-- MUSIC PLAYER -->
 
     <div class="player">
 
@@ -489,7 +453,7 @@ body{
                 class="song-name"
                 id="songName"
             >
-                मेरा गाना
+                Song 1
             </div>
 
             <div
@@ -530,22 +494,19 @@ body{
         </div>
 
 
-        <!-- CONTROLS -->
-
         <div class="controls">
 
             <button
                 class="control"
-                onclick="restartSong()"
+                id="previous"
             >
-                ↶
+                ⏮
             </button>
 
 
             <button
                 class="play"
                 id="playButton"
-                onclick="togglePlay()"
             >
                 ▶
             </button>
@@ -553,9 +514,9 @@ body{
 
             <button
                 class="control"
-                onclick="restartSong()"
+                id="next"
             >
-                ↷
+                ⏭
             </button>
 
         </div>
@@ -565,67 +526,131 @@ body{
 </div>
 
 
-<!--
-    अपनी MP3 इसी नाम से रखो:
-
-    song.mp3
-
-    और index.html के साथ
-    GitHub repository के root में डालो.
--->
+<!-- AUDIO -->
 
 <audio
     id="audio"
-    src="song.mp3"
     preload="metadata"
 ></audio>
 
 
 <script>
 
+/* =========================
+   PLAYLIST
+========================= */
+
+const playlist = [
+
+    "song1.mp3",
+    "song2.mp3",
+    "song3.mp3"
+
+];
+
+let currentSong = 0;
+
+
+/* =========================
+   ELEMENTS
+========================= */
+
 const audio =
-document.getElementById("audio");
+    document.getElementById("audio");
 
 const playButton =
-document.getElementById("playButton");
+    document.getElementById("playButton");
+
+const previousButton =
+    document.getElementById("previous");
+
+const nextButton =
+    document.getElementById("next");
 
 const progress =
-document.getElementById("progress");
+    document.getElementById("progress");
 
 const progressBar =
-document.getElementById("progressBar");
+    document.getElementById("progressBar");
 
-const current =
-document.getElementById("current");
+const currentTime =
+    document.getElementById("current");
 
 const duration =
-document.getElementById("duration");
+    document.getElementById("duration");
+
+const songName =
+    document.getElementById("songName");
 
 
-/* PLAY / PAUSE */
+/* =========================
+   LOAD SONG
+========================= */
 
-function togglePlay(){
+function loadSong(index){
 
-    if(audio.paused){
+    currentSong = index;
 
-        audio.play();
+    audio.src =
+        playlist[currentSong];
 
-    }else{
+    songName.textContent =
+        "Song " + (currentSong + 1);
 
-        audio.pause();
+    progressBar.style.width =
+        "0%";
 
-    }
+    currentTime.textContent =
+        "0:00";
+
+    duration.textContent =
+        "0:00";
+}
+
+
+/* =========================
+   PLAY
+========================= */
+
+function playSong(){
+
+    audio.play();
 
 }
 
 
-/* PLAY ICON */
+/* =========================
+   PAUSE / PLAY
+========================= */
+
+playButton.addEventListener(
+    "click",
+    function(){
+
+        if(audio.paused){
+
+            audio.play();
+
+        }else{
+
+            audio.pause();
+
+        }
+
+    }
+);
+
+
+/* =========================
+   ICON CHANGE
+========================= */
 
 audio.addEventListener(
     "play",
     function(){
 
-        playButton.textContent = "❚❚";
+        playButton.textContent =
+            "❚❚";
 
     }
 );
@@ -635,30 +660,107 @@ audio.addEventListener(
     "pause",
     function(){
 
-        playButton.textContent = "▶";
+        playButton.textContent =
+            "▶";
 
     }
 );
 
 
-/* PROGRESS */
+/* =========================
+   NEXT SONG
+========================= */
+
+function nextSong(){
+
+    currentSong++;
+
+    if(
+        currentSong >=
+        playlist.length
+    ){
+
+        currentSong = 0;
+
+    }
+
+    loadSong(currentSong);
+
+    playSong();
+
+}
+
+
+nextButton.addEventListener(
+    "click",
+    nextSong
+);
+
+
+/* =========================
+   PREVIOUS SONG
+========================= */
+
+function previousSong(){
+
+    currentSong--;
+
+    if(currentSong < 0){
+
+        currentSong =
+            playlist.length - 1;
+
+    }
+
+    loadSong(currentSong);
+
+    playSong();
+
+}
+
+
+previousButton.addEventListener(
+    "click",
+    previousSong
+);
+
+
+/* =========================
+   AUTO NEXT
+========================= */
+
+audio.addEventListener(
+    "ended",
+    function(){
+
+        nextSong();
+
+    }
+);
+
+
+/* =========================
+   PROGRESS
+========================= */
 
 audio.addEventListener(
     "timeupdate",
     function(){
 
-        if(audio.duration){
-
-            const percent =
-                (audio.currentTime /
-                audio.duration) * 100;
-
-            progressBar.style.width =
-                percent + "%";
-
+        if(!audio.duration){
+            return;
         }
 
-        current.textContent =
+        const percent =
+            (
+                audio.currentTime /
+                audio.duration
+            ) * 100;
+
+        progressBar.style.width =
+            percent + "%";
+
+        currentTime.textContent =
             formatTime(
                 audio.currentTime
             );
@@ -667,7 +769,9 @@ audio.addEventListener(
 );
 
 
-/* DURATION */
+/* =========================
+   DURATION
+========================= */
 
 audio.addEventListener(
     "loadedmetadata",
@@ -682,7 +786,9 @@ audio.addEventListener(
 );
 
 
-/* PROGRESS BAR CLICK */
+/* =========================
+   PROGRESS CLICK
+========================= */
 
 progress.addEventListener(
     "click",
@@ -696,50 +802,54 @@ progress.addEventListener(
             progress.getBoundingClientRect();
 
         const position =
-            (event.clientX - rect.left)
-            / rect.width;
+            (
+                event.clientX -
+                rect.left
+            ) / rect.width;
 
         audio.currentTime =
-            position * audio.duration;
+            position *
+            audio.duration;
 
     }
 );
 
 
-/* RESTART */
-
-function restartSong(){
-
-    audio.currentTime = 0;
-
-    audio.play();
-
-}
-
-
-/* TIME FORMAT */
+/* =========================
+   TIME FORMAT
+========================= */
 
 function formatTime(seconds){
 
     if(!isFinite(seconds)){
+
         return "0:00";
+
     }
 
     const minutes =
-        Math.floor(seconds / 60);
+        Math.floor(
+            seconds / 60
+        );
 
-    const secondsLeft =
-        Math.floor(seconds % 60);
+    const secs =
+        Math.floor(
+            seconds % 60
+        );
 
-    return minutes +
+    return (
+        minutes +
         ":" +
-        String(secondsLeft)
-        .padStart(2,"0");
+        String(secs)
+            .padStart(2,"0")
+    );
 
 }
 
 
-/* CLOCK */
+/* =========================
+   CLOCK
+========================= */
 
 function updateClock(){
 
@@ -765,6 +875,13 @@ setInterval(
     updateClock,
     30000
 );
+
+
+/* =========================
+   START FIRST SONG
+========================= */
+
+loadSong(0);
 
 </script>
 
